@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đăng ký tài khoản</title>
+
+    <link rel="stylesheet" href="./css/register.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+
+</head>
+<body>
+    <div class="container">
+        <form action="" id="product-form">
+            <h1>Đăng ký tài khoản</h1>
+
+            <label for="product-name">Họ và tên</label>
+            <input type="text" name="fullName" id="product-name" placeholder="Nguyễn Văn A" >
+            <small class="error" id="error"></small>
+
+            <label for="product-email">Email</label>
+            <input type="email" name="email" id="product-email" placeholder="abc@gmail.com" >
+            <small class="error" id="error"></small>
+    
+            <label for="product-phone">Số điện thoại</label>
+            <input type="tel" name="phone" id="product-phone" placeholder="0123456789" >
+            <small class="error" id="error"></small>
+
+            <label for="product-password">Mật khẩu</label>
+            <input type="password" name="password" id="product-password" >
+            <small class="error" id="error"></small>
+            
+            <label for="product-veryPassword">Xác nhận mật khẩu</label>
+            <input type="password" name="very-password" id="product-veryPassword" >
+            <small class="error" id="error"></small>
+
+            <div class="form-submit">
+                <button type="submit">Đăng ký</button>
+    
+                <p>Bạn đã có tài khoản? <a href="./login.html">Đăng nhập ngay</a></p>
+            </div>
+        </form>
+    </div>
+    <link rel="stylesheet" href="../admin/dashboard.html">
+    <script src="./js/register.js"></script>
+</body>
+</html>

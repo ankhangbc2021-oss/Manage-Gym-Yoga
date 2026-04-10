@@ -1,0 +1,442 @@
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+    font-family: Inter;
+}
+
+body {
+    display: flex;
+    min-height: 100vh;
+    background: #f3f4f6;
+}
+
+.header-admin {
+    width: 280px;
+    flex-shrink: 0;
+    background: #1F2937;
+}
+
+.sidebar-backdrop {
+    display: none;
+}
+
+.header-admin .container {
+    margin: 10px;
+}
+
+.container > h1 {
+    font-size: 20.5px;
+    font-weight: 700;
+    color: #fff;
+    padding: 10px 5px;
+}
+
+.navLink {
+    display: flex;
+    flex-direction: column;
+}
+
+.navLink #btn-logout{
+    color: red;
+}
+
+.navLink a {
+    text-decoration: none;
+    color: #fff;
+    padding: 5px 10px;
+    font-size: 19.1px;
+    font-weight: 400;
+    border-radius: 5px;
+    transition: all 0.3s ease;
+}
+
+.navLink a:hover {
+    color: #1F2937;
+    background: #b4b5b6;
+    scale: 1.05;
+}
+
+.navLink a:active {
+    scale: 0.95;
+}
+
+.navLink a.nav-active {
+    background: #4E5562;
+}
+
+.nav-active {
+    background: rgb(78, 85, 98);
+}
+
+.admin-main {
+    padding: 15px;
+    background: #F3F4F6;
+    width: 100%;
+}
+
+.page-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+}
+
+.btn-model {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.page-head  button {
+    font-size: 20px;
+    padding: 5px 10px;
+}
+
+.btn-add-class > button{
+    border: none;
+    background: #3B82F6;
+    color: #fff;
+    border-radius: 8px;
+    transition: transform 0.3s ease;
+}
+
+.btn-add-class > button:hover {
+    cursor: pointer;
+    transform: scale(1.05);
+}
+
+.btn-add-class > button:active {
+    transform: scale(0.95);
+}
+
+.btn-menu {
+    display: none;
+    border: 1px solid rgba(0, 0, 0, 0.15);
+    border-radius: 8px;
+    background: #fff;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btn-menu:hover {
+    scale: 1.1;
+}
+
+.btn-menu:active {
+    scale: 0.95;
+}
+
+#modal-service {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.5);
+    display: flex;
+    justify-content: center;
+
+}
+
+.modal-box {
+    position: relative;
+    background: #fff;
+    padding: 20px;
+    border-radius: 10px;
+    width: 450px;
+}
+
+#form-service {
+    display: flex;
+    flex-direction: column;
+}
+
+#form-service label{
+    display: flex;
+    padding: 10px 2px 2px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+#form-service input,textarea {
+    width: 100%;
+    padding: 10px;
+    border-radius: 8px;
+    outline: none;
+    border: 1px solid rgba(0, 0, 0, 0.5);
+}
+
+#form-service input:focus,textarea:focus {
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 2px rgba(59,130,246,0.2);
+}
+
+.modal-actions {
+    padding:  10px 0 0;
+    display: flex;
+    gap: 10px;
+    justify-content: flex-end;
+}
+
+.modal-actions > button {
+    border: none;
+    font-size: 17.6px;
+    font-weight: 500;
+    background-color: #3B82F6;
+    color: #FFFFFF;
+    padding: 5px 10px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btn-secondary {
+    background: rgb(109, 114, 127);
+    color: #fff;
+}
+
+.modal-actions > button:hover {
+    scale: 1.05;
+    background: rgba(59, 132, 250, 0.9);
+}
+
+.modal-actions > button:active {
+    scale: 0.95;
+}
+
+.panel {
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    background: #fff;
+    padding: 20px 15px;
+    margin: 15px 0;
+}
+
+.panel-title {
+    font-size: 19px;
+    margin-bottom: 12px;
+}
+
+.filter-row {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    align-items: flex-end;
+}
+
+.panel-table {
+    padding: 0;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    border-spacing: 0;
+    border-radius: 20px;
+}
+
+th, td {
+    padding: 10px;
+    text-align: left;
+    border: none;
+    border-bottom: 1px solid #E5E7EB;
+    background: #fff;
+}
+
+td{
+    color: rgb(58, 65, 80);
+}
+
+th {
+    background-color: #F3F4F6;
+}
+
+td > button {
+    background-color: transparent;
+    border: none;
+}
+
+.btn-edit {
+    color: #748DE9;
+    padding-right: 6px;
+    transition: transform 0.3s ease;
+}
+
+.btn-delete {
+    color: #D78266;
+    transition: transform 0.3s ease;
+}
+
+.btn-edit:hover,.btn-delete:hover{
+    transform: scale(1.2);
+    cursor: pointer;
+}
+
+.btn-edit:active,.btn-delete:active{
+    transform: scale(0.95);
+}
+
+td > img {
+    width: 80px;
+    height: 80px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.modal-services {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.modal-content {
+    width: 450px;
+    height: auto;
+    background-color: #fff;
+    position: relative;
+    padding: 20px;
+    border-radius: 10px;
+}
+
+#services-form {
+    display: flex;
+    flex-direction: column;
+}
+
+#services-form label{
+    display: flex;
+    flex-direction: column;
+    padding: 10px 2px 2px;
+    font-size: 12px;
+    font-weight: 600;
+    color: rgb(58, 65, 80);
+}
+
+#services-form input {
+    padding: 10px;
+    border-radius: 8px;
+    outline: none;
+    border: 1px solid rgba(0, 0, 0, 0.5);
+}
+
+#services-form input:focus {
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 2px rgba(59,130,246,0.2);
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.form-actions {
+    padding:  10px 0 0;
+    display: flex;
+    gap: 10px;
+    justify-content: flex-end;
+}
+
+.form-actions > button {
+    border: none;
+    font-size: 17.6px;
+    font-weight: 500;
+    background-color: #3B82F6;
+    color: #FFFFFF;
+    padding: 5px 10px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+#btn-close {
+    background-color: rgb(109, 114, 127);
+}
+
+.form-actions > button:hover {
+    scale: 1.05;
+    background: rgba(59, 132, 250, 0.9);
+}
+
+.form-actions > button:active {
+    scale: 0.95;
+}
+
+.error {
+    color: red;
+    font-size: 13px;
+    margin-top: -5px;
+    margin-bottom: 8px;
+    padding: 5px 5px 0;
+    font-size: 10px;
+    display: flex;
+    font-weight: 400;
+}
+
+@media (max-width: 768px) {
+    body {
+        display: block;
+    }
+
+    .btn-menu {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .header-admin {
+        position: fixed;
+        transform: translateX(-100%);
+        top: 0;
+        left: 0;
+        height: 100vh;
+        z-index: 1001;
+        transition: transform 200ms ease;
+        overflow-y: auto;
+    }
+
+    body.nav-open .header-admin {
+        transform: translateX(0);
+    }
+
+    .sidebar-backdrop {
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.45);
+        z-index: 1000;
+        opacity: 0;
+        display: none;
+        transition: opacity 200ms ease;
+    }
+
+    body.nav-open .sidebar-backdrop {
+        display: block;
+        opacity: 1;
+    }
+
+    .admin-main {
+        width: 100%;
+        min-height: 100vh;
+    }
+
+    .page-head {
+        flex-wrap: wrap;
+    }
+}
+
+@media (max-width: 480px) {
+    .btn-model {
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    .box-center {
+        width: 100%;
+        display: flex;
+        justify-content: flex-end;
+        align-items: center;
+    }
+}

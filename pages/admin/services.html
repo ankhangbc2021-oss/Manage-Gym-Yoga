@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quản lý dịch vụ</title>
+
+    <link rel="stylesheet" href="../auth/css/services.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav class="header-admin">
+        <div class="container">
+            <h1>Admin Dashboard</h1>
+            <nav class="navLink">
+                <a href="#" id="page-dashboard">Quản lý lịch</a>
+                <a href="#" class="nav-active">Quản lý dịch vụ</a>
+                <a href="#" id="page-home">Trang chủ</a>
+                <a href="#" id="btn-logout">Đăng nhập</a>
+            </nav>
+        </div>
+    </nav>
+
+    
+
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+    <div class="admin-main" id="admin-schedule-root">
+        <div class="page-head">
+            <div class="btn-model">
+                <button type="button" class="btn-menu" id="btn-menu-toggle">☰</button>
+                <h1>Quản lý Dịch vụ</h1>
+            </div>
+            <div class="box-center">
+                <div class="btn-add-class">
+                    <button id="btn-open">Thêm dịch vụ</button>
+                </div>
+            </div>
+        </div>
+
+        <section class="panel panel-table">
+            <table class="admin-table">
+                <thead>
+                    <tr>
+                        <th>Tên dịch vụ</th>
+                        <th>Mô tả</th>
+                        <th>Hình ảnh</th>
+                        <th>Thao tác</th>
+                    </tr>
+                </thead>
+
+                <tbody id="admin-class-body">
+                    <!-- <tr>
+                        <td>Gym</td>
+                        <td>DANG THANH PHONGtyrjdghdhdhdhdhhhd</td>
+                        <td><img src="https://planla.co/blog/content/images/2024/09/zum1.jpg" alt="Gym"></td>
+                        <td>
+                            <button class="btn-edit" onclick="editBooking(${})">Sửa</button>
+                            <button class="btn-delete" onclick="deleteBooking(${})">Xóa</button>
+                        </td>
+                    </tr> -->
+                </tbody>
+            </table>
+        </section>
+
+        <div class="modal-services" id="modal-services" style="display: none;">
+            <div class="modal-content">
+                <h3 id="text-modal">Thêm dịch vụ mới</h3>
+
+                <div class="form-group">
+                    <form id="services-form">
+                        <label for="nameServices">
+                            Tên dịch vụ
+                            <input type="text" name="nameServices" id="nameServices" placeholder="Gym, Yoga...">
+                            <small class="error" id="error"></small>
+                        </label>
+
+                        <label for="note">
+                            Mô tả
+                            <textarea name="note" id="note" rows="4" placeholder="Mô tả..."></textarea>
+                            <small class="error" id="error"></small>
+                        </label>
+
+                        <label for="UrlImg">
+                            URL Hình ảnh
+                            <input type="text" name="UrlImg" id="UrlImg" placeholder="https://...">
+                            <small class="error" id="error"></small>
+                        </label>
+
+                        <div class="form-actions">
+                            <button type="button" id="btn-close">Hủy</button>
+                            <button type="submit" id="btn-save">Thêm</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="../../assets/js/services.js"></script>
+</body>
+</html>

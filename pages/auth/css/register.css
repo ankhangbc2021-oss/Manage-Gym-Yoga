@@ -1,0 +1,85 @@
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+    font-family: Inter;
+}
+
+.container {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#product-form {
+    width: auto;
+    height: auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background-color: #FFFFFF;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+#product-form h1 {
+    text-align: center;
+    font-size: 27.9px;
+    font-weight: 700;
+    
+}
+
+#product-form label {
+    padding: 10px 2px 0;
+    font-weight: 400;
+}
+
+#product-form input {
+    padding: 10px;
+    border-radius: 6px;
+    border: 1px solid #D1D5DB;
+    margin: 0 0 10px;
+}
+
+.form-submit {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+#product-form button {
+    width: 100%;
+    padding: 10px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    margin: 5px 0 10px;
+    transition: 0.3s;
+    background-color: #3B82F6;
+    color: white;
+    font-weight: 500;
+    font-size: 16.1px;
+}
+
+#product-form button:hover {
+    background-color: aquamarine;
+}
+
+a {
+    text-decoration: none;
+    color: #2563EB;
+}
+
+.error {
+    color: red;
+    font-size: 13px;
+    margin-top: -5px;
+    margin-bottom: 8px;
+    display: block;
+    padding: 0 2px 0;
+    font-size: 10px;
+}

@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quản lý lịch</title>
+
+    <link rel="stylesheet" href="../auth/css/admin.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav class="header-admin">
+        <div class="container">
+            <h1>Admin Dashboard</h1>
+            <nav class="navLink">
+                <a href="#" class="nav-active">Quản lý lịch</a>
+                <a href="#" id="page-services">Quản lý dịch vụ</a>
+                <a href="#" id="page-home">Trang chủ</a>
+                <a href="#" id="btn-logout">Đăng nhập</a>
+            </nav>
+        </div>
+    </nav>
+
+    
+
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+    <div class="admin-main" id="admin-schedule-root">
+        <div class="page-head">
+            <button type="button" class="btn-menu" id="btn-menu-toggle">☰</button>
+            <h1>Quản lý lịch</h1>
+        </div>
+
+        <div id="booking-modal" style="display: none;">
+            <div class="modal-content">
+                <h3>Sửa lịch tập (Quyền Admin)</h3>
+
+                <div class="form-group">
+                    <form id="booking-form">
+                        <label for="ClassName">Lớp học</label>
+                        <select name="class" id="ClassName">
+                            <option value="">Chọn lớp học</option>
+                            <option value="1">Gym</option>
+                            <option value="2">Yoga</option>
+                            <option value="3">Zumba</option>
+                        </select>
+                        <small class="error" id="error"></small>
+
+                        <label for="date-booking">Ngày tập</label>
+                        <input type="date" name="date" id="date-booking" >
+                        <small class="error" id="error"></small>
+
+                        <label for="time-booking">Khung giờ</label>
+                        <select name="time" id="time-booking">
+                            <option value="">Chọn khung giờ</option>
+                            <option value="07:00 - 09:00">07:00 - 09:00</option>
+                            <option value="13:00 - 16:00">13:00 - 16:00</option>
+                            <option value="17:00 - 19:00">17:00 - 19:00</option>
+                            <option value="18:00 - 20:00">18:00 - 20:00</option>
+                        </select>
+                        <small class="error" id="error"></small>
+                
+                        <div class="form-actions">
+                            <button type="button" id="close-booking">Hủy</button>
+                            <button type="submit" id="btn-save">Lưu</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+        </div>
+
+        <section class="grid">
+            <div class="bg-white">
+                <h2>Tổng số lịch Gym</h2>
+                <span id="Gym" style="color: #2563EB;"></span>
+            </div>
+            <div class="bg-white">
+                <h2>Tổng số lịch Yoga</h2>
+                <span id="Yoga" style="color: #059669;"></span>
+            </div>
+            <div class="bg-white">
+                <h2>Tổng số lịch Zumba</h2>
+                <span id="Zumba" style="color: #7C3AED;"></span>
+            </div>
+        </section>
+
+        <section class="panel">
+            <h2 class="panel-title">Bộ lọc</h2>
+            <div class="filter-row">
+                <label for="filter-class">
+                    Lớp học
+                    
+                    <select name="filter-class" id="filter-class" class="filter-class">
+                        <option value="">Tất cả</option>
+                        <option value="1">Gym</option>
+                        <option value="2">Yoga</option>
+                        <option value="3">Zumba</option>
+                    </select>
+                </label>
+                
+                <label for="filter-email">
+                    Email
+
+                    <input type="text" name="filter-email" id="filter-email" placeholder="Tìm theo email">
+                </label>
+
+                <label for="filter-date">
+                    Ngày
+
+                    <input type="date" name="filter-date" id="filter-date">
+                </label>
+            </div>
+        </section>
+
+        <section class="panel panel-table">
+            <table class="admin-table">
+                <thead>
+                    <tr>
+                        <th>Lớp học</th>
+                        <th>Ngày tập</th>
+                        <th>Khung giờ</th>
+                        <th>Họ tên</th>
+                        <th>Email</th>
+                        <th>Thao tác</th>
+                    </tr>
+                </thead>
+
+                <tbody id="admin-schedule-body">
+                    <!-- <tr>
+                        <td>Gym</td>
+                        <td>2025-03-26</td>
+                        <td>07:00 - 09:00</td>
+                        <td>DANG THANH PHONG</td>
+                        <td>abc@gmail.com</td>
+                        <td>
+                            <button class="btn-edit" onclick="editBooking(${})">Sửa</button>
+                            <button class="btn-delete" onclick="deleteBooking(${})">Xóa</button>
+                        </td>
+                    </tr> -->
+                </tbody>
+            </table>
+        </section>
+    </div>
+
+
+    <script src="../../assets/js/admin.js"></script>
+</body>
+</html>

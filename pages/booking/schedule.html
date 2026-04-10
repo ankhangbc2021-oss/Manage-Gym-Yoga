@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lịch tập</title>
+
+    <link rel="stylesheet" href="./booking.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+
+</head>
+<body>
+    <nav class="header-booking">
+        <div class="container">
+            <p>GYM MANAGEMENT</p>
+            <nav class="navLink">
+                <a href="../../index.html">Trang chủ</a>
+                <a href="./schedule.html">Lịch tập</a>
+            </nav>
+        </div>
+    </nav>
+
+    <div class="container-booking">
+        <div class="flex">
+            <p>Quản lý lịch tập</p>
+            <button id="open-booking">Đặt lịch mới</button>
+            
+            <div id="booking-modal" style="display: none;">
+                
+                <div class="modal-content">
+                    <h3 id="text-modal">Tạo lịch tập</h3>
+
+                    <div class="form-group">
+                        <form id="booking-form">
+                            <label for="class">Lớp học</label>
+                            <select name="class" id="ClassName">
+                                <option value="">Chọn lớp học</option>
+                                <option value="1">Gym</option>
+                                <option value="2">Yoga</option>
+                                <option value="3">Zumba</option>
+                            </select>
+                            <small class="error" id="error"></small>
+    
+                            <label for="date">Ngày tập</label>
+                            <input type="date" name="date" id="date-booking" >
+                            <small class="error" id="error"></small>
+    
+                            <label for="time">Khung giờ</label>
+                            <select name="time" id="time-booking">
+                                <option value="">Chọn khung giờ</option>
+                                <option value="07:00 - 09:00">07:00 - 09:00</option>
+                                <option value="13:00 - 16:00">13:00 - 16:00</option>
+                                <option value="17:00 - 19:00">17:00 - 19:00</option>
+                                <option value="18:00 - 20:00">18:00 - 20:00</option>
+                            </select>
+                            <small class="error" id="error"></small>
+                    
+
+                            <div class="form-actions">
+                                <button type="button" id="close-booking">Hủy</button>
+                                <button type="submit" id="btn-save">Tạo</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="table-container">
+            <table id="bookingTable">
+                <thead>
+                    <tr>
+                        <th>Lớp học</th>
+                        <th>Ngày tập</th>
+                        <th>Khung giờ</th>
+                        <th>Họ tên</th>
+                        <th>Email</th>
+                        <th>Thao tác</th>
+                    </tr>
+                </thead>
+                <tbody id="bookingTableBody">
+                    <!-- <tr>
+                        <td>Gym</td>
+                        <td>2025-03-26</td>
+                        <td>07:00 - 09:00</td>
+                        <td>DANG THANH PHONG</td>
+                        <td>abc@gmail.com</td>
+                        <td>
+                            <button class="btn-edit" onclick="editBooking(${})">Sửa</button>
+                            <button class="btn-delete" onclick="deleteBooking(${})">Xóa</button>
+                        </td>
+                    </tr> -->
+                </tbody>
+            </table>
+        </div>
+        <div id="pagination"></div>
+    </div>
+
+
+
+    <script src="../../assets/js/booking.js"></script>
+</body>
+</html>
