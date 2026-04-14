@@ -2,6 +2,7 @@ let schedule = JSON.parse(localStorage.getItem("schedule"));
 const currUser = JSON.parse(localStorage.getItem("currUser"));
 const users = JSON.parse(localStorage.getItem("users"));
 let stats = JSON.parse(localStorage.getItem("stats")) || [];
+const classes = JSON.parse(localStorage.getItem("classes"));
 
 if (!(currUser) || currUser.role !== "admin"){
     location.href = "../auth/login.html";
@@ -25,6 +26,9 @@ const filterClass = document.getElementById('filter-class');
 const filterEmail = document.getElementById('filter-email');
 const filterDate = document.getElementById('filter-date');
 
+const adminOption = document.getElementById('adminOption');
+const filterOption = document.getElementById('filterOption');
+
 if(!schedule || schedule.length === 0) {
     schedule = [];
 
@@ -33,7 +37,7 @@ if(!schedule || schedule.length === 0) {
         createAt: new Date(),
         date: "2026-04-09",
         id: Date.now(),
-        status: "pending",
+        status: "cancel",
         time: "07:00 - 09:00",
         updatedAt: new Date(),
         usersId: 1
@@ -58,17 +62,33 @@ const localStorageStats = () => {
     let countGym = 0 ;
     let countYoga = 0 ;
     let countZumba = 0 ;
-    
+    let totalBooking = 0;
+    let totalPending = 0;
+    let totalApproved = 0;
+    let totalCancel = 0;
+
     schedule.forEach((s) => {
         (s.classId === 1) ? countGym++:
         (s.classId === 2) ? countYoga++:
         countZumba++;
+
+        totalBooking++;
+
+        (s.status === "pending")? totalPending++:
+        (s.status === "approved")? totalApproved++:
+        totalCancel++;
     })
     
     let stat = {
-        gym: countGym,
-        yoga: countYoga,
-        zumba: countZumba,
+        totalBookings: totalBooking,
+        pendingBookings: totalPending,
+        approvedBookings: totalApproved,
+        cancelledBookings: totalCancel,
+        classCounts: {
+            gym: countGym,
+            yoga: countYoga,
+            zumba: countZumba,
+        }
     }
     
     stats = [stat];
@@ -79,9 +99,9 @@ localStorageStats();
 [spanGym,spanYoga,spanZumba].forEach((span) => span.innerHTML = "")
 if(spanGym.textContent.trim() === "") {
 
-    spanGym.textContent = stats[0].gym;
-    spanYoga.textContent = stats[0].yoga;
-    spanZumba.textContent = stats[0].zumba;
+    spanGym.textContent = stats[0].classCounts.gym;
+    spanYoga.textContent = stats[0].classCounts.yoga;
+    spanZumba.textContent = stats[0].classCounts.zumba;
 }
 
 btnLogout.addEventListener('click', (e) => {
@@ -219,22 +239,48 @@ const filterData = () => {
     renderTableAdmin(result);
 }
 
+const renderOption = (option) => {
+    option.innerHTML = "";
+
+    let listOption = classes.map((c) => {
+        return `
+        <option value="${c.id}">${c.name}</option>`
+    }).join("");
+
+    option.innerHTML = listOption;
+    
+};
+renderOption(adminOption);
+renderOption(filterOption);
+
 const renderTableAdmin = (list) => {
     adminTable.innerHTML = "";
 
-    let filtered = list.filter((l) => l.usersId === currUser.id)
-    .sort((a, b) => {
-        const nameA = (a.classId === 1)? "Gym": (a.classId === 2)? "Yoga": "Zumba";
-        const nameB = (b.classId === 1)? "Gym": (b.classId === 2)? "Yoga": "Zumba";
+    let filtered = list.sort((a, b) => {
+        let Ida = a.classId;
+        let Idb = b.classId;
+
+        let ClassNameA = classes.find((c) => 
+            c.id === Ida
+        );
+        let ClassNameB = classes.find((c) => 
+            c.id === Idb
+        );
+
+        let nameA = ClassNameA? ClassNameA.name : "Lớp học đã bị xóa" ;
+        let nameB = ClassNameB? ClassNameB.name : "Lớp học đã bị xóa" ;
 
         return nameA.localeCompare(nameB);
     });
 
     let newRow = filtered.map(p => {
-        let className = 
-        (p.classId === 1) ? "Gym" : 
-        (p.classId === 2) ? "Yoga" : 
-        "Zumba";
+
+        let saveClassId = p.classId;
+        let valueClassName = classes.find((c) => 
+            c.id === saveClassId
+        );
+
+        let className = valueClassName? valueClassName.name : "Lớp học đã bị xóa" ;
 
         let saveId = p.usersId;
 

@@ -1,6 +1,7 @@
 let  schedule = JSON.parse(localStorage.getItem("schedule"));
 const currUser = JSON.parse(localStorage.getItem('currUser'));
 const users = JSON.parse(localStorage.getItem('users'));
+const classes = JSON.parse(localStorage.getItem('classes'));
 
 const openBtn = document.getElementById("open-booking");
 const closeBtn = document.getElementById("close-booking");
@@ -11,6 +12,7 @@ let editId = null;
 
 const bookingForm = document.getElementById('booking-form');
 let bookingTableBody = document.getElementById('bookingTableBody');
+let optionContent = document.getElementById('optionContent');
 
 if (!currUser) {
     location.href = "../auth/login.html";
@@ -30,7 +32,7 @@ if(!schedule || schedule.length === 0) {
         createAt: new Date(),
         date: "2026-04-09",
         id: Date.now(),
-        status: "pending",
+        status: "cancel",
         time: "07:00 - 09:00",
         updatedAt: new Date(),
         usersId: 1
@@ -150,49 +152,83 @@ bookingForm.addEventListener('submit', (e) => {
     bookingForm.reset();
 })
 
+const renderOption = () => {
+    optionContent.innerHTML = "";
+
+    let listOption = classes.map((c) => {
+        return `
+        <option value="${c.id}">${c.name}</option>`
+    }).join("");
+
+    optionContent.innerHTML = listOption;
+    
+};
+renderOption();
+
 const renderTable = () => {
     bookingTableBody.innerHTML = "";
 
     let filtered = schedule.filter((s) => s.usersId === currUser.id)
     .sort((a, b) => {
-        const nameA = (a.classId === 1)? "Gym": (a.classId === 2)? "Yoga": "Zumba";
-        const nameB = (b.classId === 1)? "Gym": (b.classId === 2)? "Yoga": "Zumba";
+        let Ida = a.classId;
+        let Idb = b.classId;
+        
+        let ClassNameA = classes.find((c) => 
+            c.id === Ida
+        );
+        let ClassNameB = classes.find((c) => 
+            c.id === Idb
+        );
+
+        let nameA = ClassNameA? ClassNameA.name : "Lớp học đã bị xóa" ;
+        let nameB = ClassNameB? ClassNameB.name : "Lớp học đã bị xóa" ;
 
         return nameA.localeCompare(nameB);
     });
 
-    let newRow = filtered.map(p => {
+    if (filtered.length === 0) {
+        bookingTableBody.innerHTML = `
+        <tr>
+            <td colspan="6" style="text-align:center; padding: 20px;">
+                Không có dữ liệu
+            </td>
+        </tr>`
+        return;
+    }
 
-        if (p.usersId !== currUser.id){
+    let newRow = filtered.map((f) => {
+
+        if (f.usersId !== currUser.id){
             return;
         }
 
-        let className = 
-            (p.classId === 1)? "Gym":
-            (p.classId === 2)? "Yoga":
-            "Zumbia";
+        let saveClassId = f.classId;
+        let valueClassName = classes.find((c) => 
+            c.id === saveClassId
+        );
 
-        let saveId = p.usersId;
+        let className = valueClassName? valueClassName.name : "Lớp học đã bị xóa" ;
+
+        let saveId = f.usersId;
         
-        let user = users.find(p => p.id === saveId);
+        let user = users.find((u) => u.id === saveId);
         
         return `
         <tr>
             <td>${className}</td>
-            <td>${p.date}</td>
-            <td>${p.time}</td>
+            <td>${f.date}</td>
+            <td>${f.time}</td>
             <td>${user.fullname}</td>
             <td>${user.email}</td>
             <td>
-                <button class="btn-edit" onclick="editBooking(${p.id})">Sửa</button>
-                <button class="btn-delete" onclick="deleteBooking(${p.id})">Xóa</button>
+                <button class="btn-edit" onclick="editBooking(${f.id})">Sửa</button>
+                <button class="btn-delete" onclick="deleteBooking(${f.id})">Xóa</button>
             </td>
         </tr>`
 
     }).join("");
     bookingTableBody.innerHTML = newRow;
 };
-renderTable();
 
 const deleteBooking = (id) => {
     let confirmDelete = confirm("Bạn có muốn xóa lịch tập này không?");
@@ -230,5 +266,6 @@ const editBooking = (id) => {
     editId = id;
 };
 
+renderTable();
 
 

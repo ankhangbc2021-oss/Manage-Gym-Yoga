@@ -176,7 +176,10 @@ servicesForm.addEventListener('submit', (e) => {
     }
 
     if(editId) {
-        let checkServices = classes.some((c) => c.name.toLowerCase() === nameServicesValue.toLowerCase() && c.id !== editId);
+        let checkServices = classes.some((c) =>
+            c.name.toLowerCase() === nameServicesValue.toLowerCase() 
+            && c.id !== editId);
+            
         if(checkServices) {
             nameServicesInput.nextElementSibling.textContent = "Lớp học này đã có";
             return;
