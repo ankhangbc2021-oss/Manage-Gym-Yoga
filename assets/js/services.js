@@ -176,7 +176,7 @@ servicesForm.addEventListener('submit', (e) => {
     }
 
     if(editId) {
-        let checkServices = classes.some((c) =>
+        let checkServices = classes.some((c) => 
             c.name.toLowerCase() === nameServicesValue.toLowerCase() 
             && c.id !== editId);
             

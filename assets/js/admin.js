@@ -70,7 +70,7 @@ const localStorageStats = () => {
     schedule.forEach((s) => {
         (s.classId === 1) ? countGym++:
         (s.classId === 2) ? countYoga++:
-        countZumba++;
+        (s.classId === 3) ? countZumba++: countZumba;
 
         totalBooking++;
 
@@ -185,6 +185,13 @@ bookingForm.addEventListener('submit', (e) => {
     let isDateValid = textError(dateBookingInput, "Bạn chưa chọn ngày tập");
     let isTimeValid = textError(timeBookingInput, "Bạn chưa chọn khung giờ");
 
+    const today = new Date().toISOString().split("T")[0];
+    if(dateBooking < today) {
+        dateBookingInput.style.border = "1px solid red"
+        dateBookingInput.nextElementSibling.textContent = "Không được chọn ngày đã qua";
+        return;
+    }
+
     if (!isClassValid || !isDateValid || !isTimeValid) return;
 
 
@@ -227,12 +234,12 @@ const filterData = () => {
     const dateValue =  filterDate.value;
 
     const result = schedule.filter((item) => {
-        const user = users.find((u) => u.id === item.usersId)
+        const user = users.find((u) => u.id === item.usersId);
 
         const matchClass = !classValue || item.classId === Number(classValue);
         const matchEmail = !emailValue || (user && user.email.toLowerCase().includes(emailValue));
         const matchDate = !dateValue || item.date === dateValue;
-    
+        
         return matchClass && matchEmail && matchDate;
     });
     
@@ -272,7 +279,6 @@ const renderTableAdmin = (list) => {
 
         return nameA.localeCompare(nameB);
     });
-
     let newRow = filtered.map(p => {
 
         let saveClassId = p.classId;

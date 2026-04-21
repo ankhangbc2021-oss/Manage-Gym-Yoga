@@ -86,6 +86,13 @@ bookingForm.addEventListener('submit', (e) => {
         let isDateValid = textError(dateBookingInput, "Bạn chưa chọn ngày tập");
         let isTimeValid = textError(timeBookingInput, "Bạn chưa chọn khung giờ");
 
+        const today = new Date().toISOString().split("T")[0];
+        if(dateBooking < today) {
+            dateBookingInput.style.border = "1px solid red"
+            dateBookingInput.nextElementSibling.textContent = "Không được chọn ngày đã qua";
+            return;
+        }
+
         if (!isClassValid || !isDateValid || !isTimeValid) return;
 
         let index = schedule.findIndex(p => p.id === editId);
@@ -116,6 +123,13 @@ bookingForm.addEventListener('submit', (e) => {
         let isClassValid = textError(classInput, "Bạn chưa chọn lớp học");
         let isDateValid = textError(dateBookingInput, "Bạn chưa chọn ngày tập");
         let isTimeValid = textError(timeBookingInput, "Bạn chưa chọn khung giờ");
+
+        const today = new Date().toISOString().split("T")[0];
+        if(dateBooking < today) {
+            dateBookingInput.style.border = "1px solid red"
+            dateBookingInput.nextElementSibling.textContent = "Không được chọn ngày đã qua";
+            return;
+        }
 
         if (!isClassValid || !isDateValid || !isTimeValid) return;
         
